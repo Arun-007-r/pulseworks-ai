@@ -1,0 +1,26 @@
+.public-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 20px;
+  color: #203b5e;
+  background: #fff;
+}
+
+.public-content {
+  display: grid;
+  min-height: min(490px, calc(100vh - 40px));
+  place-items: center;
+  border: 1px solid #aeb8c7;
+  border-radius: 5px;
+}
+
+@media (max-width: 520px) {
+  .public-shell {
+    padding: 12px;
+  }
+
+  .public-content {
+    min-height: calc(100vh - 24px);
+    padding: 24px 12px;
+  }
+}
