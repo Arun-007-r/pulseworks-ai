@@ -1,3 +1,5 @@
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 import express from "express";
 import taskRouter from "./routes/tasks.js";
 import mongoose from "mongoose";
@@ -9,9 +11,11 @@ import requireAuth from "./middleware/auth.js";
 import aiRateLimiter from "./middleware/rateLimit.js";
 import workSpace from "./routes/workSpace.js";
 import http from "http";
+
 import { initializeSockets } from "./sockets/sockets.js";
 import socketAuth from "./sockets/socketAuth.js";
 import morgan from "morgan"
+import logger from "./config/logger.js";
 const app=express();
 app.use(express.json());
 app.use(cors());
@@ -52,6 +56,6 @@ mongoose.connect(process.env.MONGO_URL).then(()=>{
     console.log(`API running at http://localhost:${port}`);
    }); 
 }).catch((error)=>{
-    console.error("Could not start the application:",error.message);
+    console.error("Could not start the application:",error);
     process.exit(1);
 })

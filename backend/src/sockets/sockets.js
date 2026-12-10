@@ -4,9 +4,15 @@ import workspaceHandler from "./workspaceHandler.js";
 let io;
 
 export const initializeSockets = (server, socketAuth) => {
+  const allowedOrigins = (
+    process.env.FRONTEND_URL || "http://localhost:5173,http://localhost:8080"
+  )
+    .split(",")
+    .map((origin) => origin.trim());
+
   io = new Server(server, {
     cors: {
-      origin: process.env.FRONTEND_URL || "http://localhost:5173",
+      origin: allowedOrigins,
       methods: ["GET", "POST"],
     },
   });
