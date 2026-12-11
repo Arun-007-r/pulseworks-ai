@@ -3,7 +3,8 @@ import apiClient from "../apiClient";
 import { Link, useParams } from "react-router";
 import TaskAttachments from "../components/attachments/TaskAttachments";
 
-const API_URL = "http://localhost:3000/api/tasks";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/tasks`;
+
 
 const TaskDetails = () => {
   const { id } = useParams();

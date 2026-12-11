@@ -3,7 +3,7 @@ import axios from "axios";
 import { Link, useOutletContext } from "react-router";
 import UserForm from "./UserForm";
 
-const API_URL = "http://localhost:3000/api/user";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/user`;
 
 const User = () => {
   const { searchQuery = "" } = useOutletContext();

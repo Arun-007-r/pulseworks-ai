@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Link, useParams } from "react-router";
 
-const API_URL = "http://localhost:3000/api/user";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/user`;
+
 
 const UserDetails = () => {
   const { id } = useParams();

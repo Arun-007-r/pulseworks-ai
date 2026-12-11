@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import "./AuthPages.css";
 
-const API_URL = "http://localhost:3000/api/auth";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/auth`;
 
 const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
