@@ -1,17 +1,27 @@
-name: This is my CI file
+name: To execute backend tests
 
 on:
   push:
-   branches:
-       - main
+    branches:
+      - main
 
 jobs:
-  sample-test:
-    runs-on: ubuntu-latest 
+  backend-tests:
+    runs-on: ubuntu-latest
+
+
+    default:
+      run:
+        working-directory: /backend
 
     steps:
-      - name: I need to print something
-        run: echo 'I am printing it via the github actions'
+      - name: set up node version
+        uses: actions/setup-node@v4
+        with: 
+          node-version "22"
 
-      - name: I can make CI checks
-        run: echo 'CI validation goes here'
+      - name: Install dependicies
+        run: npm CI
+
+      - name: Run the tests
+        runs: npm test
